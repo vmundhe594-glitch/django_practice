@@ -1,0 +1,112 @@
+<Doctype html>
+<html lang="en">
+    <meta name="viewport" content="width=device-width,initial-scale.0">
+    <title>Student Profile</title>
+    <head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b5e;
+        }
+
+        h2 {
+            color: #345995;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .detail {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .result {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+    </head>
+</body>
+<div class="container">
+
+    <h1>Student profile & Result</h1>
+    <h2>Personal Information</h2>
+    <p class="detail">
+        <span class="label">original Name:</span>
+        {{student.name}}
+    </p>
+    <p class="detail">
+        <span class="label">Uppercase Name:</span>
+        {{student.name|upper}}
+    </p>
+    <p class="detail">
+        <span class="label">Lowercase Name:</span>
+        {{student.name|lower}}
+    </p>
+    <p class="detail">
+        <span class="label">Title case Name:</span>
+        {{student.name|title}}
+    </p>
+    <p class="detail">
+        <span class="label">Name length:</span>
+        {{student.name|length}}
+    </p>
+    <p class="detail">
+        <span class="label">Email:</span>
+        {{student.email|default:"Not Provided"}}
+    </p>
+    
+    <h2>course Information</h2>
+    <p class="detail">
+        <span class="label">course:</span>
+        {{student.course|title}}
+    </p>
+    <h2>Academic Results</h2>
+    <p class="detail">
+        <span class="label">Marks:</span>
+        {{student.marks|floatformat:2}}%
+    </p>
+    <p class="detail">
+        <span class="label">Result:</span>
+        {% if percentage >= 40%}
+        <span class="result">pass</span>
+        {% else %}
+        <span style="color:red;font-weight:bold;">fail</span>"
+        {% endif %}
+    </p>
+    <h2>Admission Information</h2>
+    <p class="detail">
+        <span class="label">Admission date:</span>
+        {{ student.admission_date|date:"d-m-Y" }}
+
+    </p>
+    <p class="detail">
+        <span class="label">Long Date format:</span>
+        {{student.admission_date:"d-m-y"}}
+    </p>
+    <p class="detail">
+        <span class="label">yeart:</span>
+        {{student.admission_date:"y"}}
+    </p>
+</div>
+</body>
+</html>
